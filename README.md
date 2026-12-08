@@ -3,37 +3,27 @@
 Personal portfolio of **Muhammad Fahad (Dev Fahad Gul)**, Full Stack Software Engineer.
 Live: https://fahadguldev.vercel.app
 
-Built with React 18, Vite and Tailwind CSS. No animation or UI libraries: the first load is about 144 KB over 6 requests.
+React 18 + Vite + Tailwind CSS, with framer-motion animations.
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run lint
+npm run build
 ```
 
-## Updating content
+## Where the content lives
 
-All content lives in `src/data/`, so you rarely need to touch components:
-
-| File | What it holds |
+| What | File |
 |---|---|
-| `profile.js` | Name, title, summary, email, socials, hero stats |
-| `experience.js` | Work experience (AitchTech products) and education |
-| `projects.js` | Featured case studies + the filterable "More projects" list |
-| `social.js` | TikTok creator stats and impact numbers |
-| `skills.js` | Skill groups (mirrors the CV) |
-| `certificates.js` | Certifications and extracurricular awards |
-| `testimonials.js` | Recommendations |
+| Projects (cards + filters) | `src/data/projects.js` |
+| Skills (tabs + icon cloud) | `src/data/skills.js` |
+| Certificates | `src/data/certificates.js` |
+| Work experience (AitchTech products) | `src/data/experience.js` |
+| TikTok / social media stats | `src/data/social.js` |
+| Timeline | `src/components/lightswind/scroll-timeline.jsx` (`DEFAULT_EVENTS`) |
+| Hero text, About text | `src/components/Banner.jsx`, `src/components/About.jsx` |
+| Testimonials | `src/components/Reviews.jsx` |
 
-Replace the CV at `public/images/CV_Fahad.pdf`. Images live in `public/images/` as WebP.
-
-## Performance notes
-
-- Self-hosted variable Inter font (no Google Fonts request).
-- Scroll animations use one `IntersectionObserver` and CSS (no framer-motion).
-- The chatbot and `react-markdown` load only when the chat is opened.
-- Analytics (Clarity) loads after the page is interactive.
-- Long-lived cache headers for hashed assets are in `vercel.json`.
+CV: `public/images/CV_Fahad.pdf`. Images are WebP in `public/images/`.

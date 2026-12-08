@@ -1,10 +1,81 @@
-// Grouped exactly as on the CV.
-export const skillGroups = [
-  { title: 'Backend', items: ['Python', 'FastAPI', 'Django', 'NestJS', 'Node.js', 'Express.js', 'REST APIs'] },
-  { title: 'AI / LLM', items: ['RAG', 'Gemini API', 'Embeddings', 'Qdrant', 'Vector Search', 'ElevenLabs', 'faster-whisper'] },
-  { title: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Angular'] },
-  { title: 'Databases', items: ['PostgreSQL', 'Prisma ORM', 'Supabase', 'MongoDB', 'Redis'] },
-  { title: 'DevOps & CI/CD', items: ['Docker', 'GitHub Actions', 'CI/CD Pipelines', 'Vercel', 'DigitalOcean'] },
-  { title: 'AWS', items: ['EC2', 'S3', 'RDS', 'IAM', 'Lambda', 'CloudFront', 'Load Balancer', 'ASG'] },
-  { title: 'Testing & Tools', items: ['Pytest', 'Git', 'GitHub', 'Linux'] },
-];
+// Updated from the CV (Dec 2026). `experience` is shown under each skill; leave "" to hide it.
+export const skillsData = {
+    frontend: [
+        { name: "React JS", level: 4, slug: "react", experience: "2+ years" },
+        { name: "Next.js", level: 4, slug: "nextdotjs", experience: "" },
+        { name: "TypeScript", level: 4, slug: "typescript", experience: "" },
+        { name: "JavaScript", level: 4, slug: "javascript", experience: "2+ years" },
+        { name: "Tailwind CSS", level: 5, slug: "tailwindcss", experience: "" },
+        { name: "Angular", level: 3, slug: "angular", experience: "" },
+    ],
+    backend: [
+        { name: "Python", level: 4, slug: "python", experience: "" },
+        { name: "FastAPI", level: 4, slug: "fastapi", experience: "" },
+        { name: "Django", level: 3, slug: "django", experience: "" },
+        { name: "NestJS", level: 3, slug: "nestjs", experience: "" },
+        { name: "NodeJS", level: 4, slug: "nodedotjs", experience: "" },
+        { name: "Express", level: 4, slug: "express", experience: "" },
+        { name: "REST APIs", level: 4, slug: "", experience: "" },
+    ],
+    ai: [
+        { name: "RAG", level: 4, slug: "", experience: "" },
+        { name: "Gemini API", level: 4, slug: "googlegemini", experience: "" },
+        { name: "Embeddings", level: 4, slug: "", experience: "" },
+        { name: "Qdrant", level: 3, slug: "", experience: "" },
+        { name: "Vector Search", level: 3, slug: "", experience: "" },
+        { name: "ElevenLabs", level: 3, slug: "elevenlabs", experience: "" },
+        { name: "faster-whisper", level: 3, slug: "", experience: "" },
+    ],
+    databases: [
+        { name: "PostgreSQL", level: 4, slug: "postgresql", experience: "" },
+        { name: "Prisma ORM", level: 4, slug: "prisma", experience: "" },
+        { name: "Supabase", level: 4, slug: "supabase", experience: "" },
+        { name: "MongoDB", level: 4, slug: "mongodb", experience: "" },
+        { name: "Redis", level: 3, slug: "redis", experience: "" },
+    ],
+    deployment: [
+        { name: "Vercel", level: 4, slug: "vercel", experience: "" },
+        { name: "DigitalOcean", level: 3, slug: "digitalocean", experience: "" },
+    ],
+    aws: [
+        { name: "EC2", level: 3, slug: "", experience: "" },
+        { name: "S3", level: 3, slug: "", experience: "" },
+        { name: "RDS", level: 3, slug: "", experience: "" },
+        { name: "IAM", level: 3, slug: "", experience: "" },
+        { name: "Lambda", level: 2, slug: "", experience: "" },
+        { name: "CloudFront", level: 2, slug: "", experience: "" },
+        { name: "Load Balancer", level: 2, slug: "", experience: "" },
+        { name: "Auto Scaling Group", level: 2, slug: "", experience: "" },
+    ],
+    devops: [
+        { name: "Docker", level: 3, slug: "docker", experience: "" },
+        { name: "Github Actions", level: 3, slug: "githubactions", experience: "" },
+        { name: "CI/CD Pipelines", level: 3, slug: "", experience: "" },
+    ],
+    languages: [
+        { name: "JavaScript", level: 4, slug: "javascript", experience: "2+ years" },
+        { name: "TypeScript", level: 4, slug: "typescript", experience: "" },
+        { name: "Python", level: 4, slug: "python", experience: "" },
+        { name: "Java", level: 3, slug: "openjdk", experience: "" },
+        { name: "C++", level: 3, slug: "cplusplus", experience: "" },
+    ],
+    eda: [
+        { name: "NumPy", level: 3, slug: "numpy", experience: "" },
+        { name: "Pandas", level: 3, slug: "pandas", experience: "" },
+        { name: "Matplotlib", level: 3, slug: "", experience: "" },
+        { name: "Seaborn", level: 2, slug: "", experience: "" },
+    ],
+    testing: [
+        { name: "Pytest", level: 4, slug: "pytest", experience: "" },
+    ],
+    versioncontrol: [
+        { name: "Git", level: 4, slug: "git", experience: "2+ years" },
+        { name: "GitHub", level: 4, slug: "github", experience: "2+ years" },
+        { name: "GitLab", level: 3, slug: "gitlab", experience: "" },
+    ],
+    operatingsystem: [
+        { name: "Linux", level: 3, slug: "linux", experience: "" },
+        { name: "Ubuntu", level: 3, slug: "ubuntu", experience: "" },
+        { name: "Windows", level: 2, slug: "", customIcon: "windows", experience: "" },
+    ],
+};
