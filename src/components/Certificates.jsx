@@ -1,85 +1,80 @@
-
 import { useState } from 'react';
-import Card from './Card';
-import Heading from './Heading';
-import { certificateData } from '../data/certificates';
+import Section from './Section';
+import { certificates, extracurricular } from '../data/certificates';
+import { FiArrowUpRight } from './icons';
 
-const Certificates = () => {
-    const [filter, setFilter] = useState('featured');
+export default function Certificates() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? certificates : certificates.slice(0, 6);
 
-    const btns = [
-        { label: 'Featured', value: 'featured' },
-        { label: 'Web', value: 'web' },
-        { label: 'Data Science', value: 'data science' },
-        { label: 'SQL', value: 'sql' },
-        { label: 'OS', value: 'OS' },
-        { label: 'Other', value: 'other' },
-        { label: 'All', value: 'All' },
-        { label: 'Extra Curricular', value: 'extracirricular' },
-    ];
-
-    const filterCertificates = (category) => {
-        setFilter(category);
-    };
-
-    const filteredCertificates = filter === 'All'
-        ? certificateData
-        : certificateData.filter(certificate => certificate.category.includes(filter));
-
-    return (
-        <div id='certificates' className="py-20 px-4 min-h-screen bg-white dark:bg-background">
-            <div className="max-w-7xl mx-auto">
-                <Heading heading={"Certifications"} subHeading={`${certificateData.length} certifications across web, data, SQL, OS, and extracurricular work`}/>
-                
-                {/* Filter Buttons */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
-                    {btns.map((btn) => (
-                        <button
-                            key={btn.value}
-                            className={`py-2 px-6 rounded-full text-sm font-medium transition-all duration-300 ${filter === btn.value
-                                ? 'bg-black text-white dark:bg-white dark:text-black shadow-lg scale-105'
-                                : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700 hover:border-gray-300'
-                                }`}
-                            onClick={() => filterCertificates(btn.value)}
-                        >
-                            {btn.label}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Certificates Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 justify-items-center">
-                    {filteredCertificates.map((certificate, index) => (
-                        <div
-                            key={`${certificate.title}-${index}`}
-                            className="w-full animate-in fade-in slide-in-from-bottom-4 duration-700"
-                            style={{
-                                animationDelay: `${index * 100}ms`,
-                                animationFillMode: 'both'
-                            }}
-                        >
-                            <Card
-                                image={certificate.image}
-                                title={certificate.title}
-                                tags={certificate.tags}
-                                btnText={'View Certificate'}
-                                btn2Text={false}
-                                btn1Url={certificate.githubLink}
-                            />
-                        </div>
-                    ))}
-                </div>
-
-                {filteredCertificates.length === 0 && (
-                    <div className="text-center py-16">
-                        <p className="text-gray-500 dark:text-gray-400 text-lg">No certifications found in this category.</p>
-                    </div>
-                )}
+  return (
+    <Section
+      id="certifications"
+      eyebrow="Learning"
+      title="Certifications"
+      intro={`${certificates.length} verified certificates across AI, Python, React, SQL, Git and Linux.`}
+    >
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((c) => (
+          <li key={c.title} className="card group relative overflow-hidden" data-reveal>
+            <div className="aspect-[16/10] overflow-hidden border-b border-zinc-200 bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
+              <img
+                src={c.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="1000"
+                height="625"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
             </div>
+            <div className="flex items-start justify-between gap-3 p-5">
+              <div>
+                <h3 className="font-semibold leading-snug">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                    {c.title}
+                  </a>
+                </h3>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+                  {[c.issuer, c.date].filter(Boolean).join(' · ') || c.tags.join(' · ')}
+                </p>
+              </div>
+              <FiArrowUpRight aria-hidden className="mt-1 shrink-0 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white" />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {certificates.length > 6 && (
+        <div className="mt-8 text-center">
+          <button type="button" className="btn-ghost" onClick={() => setShowAll((s) => !s)}>
+            {showAll ? 'Show fewer' : `Show all ${certificates.length} certificates`}
+          </button>
         </div>
-    );
-};
+      )}
 
-
-import SectionWrapper from './SectionWrapper';
-export default SectionWrapper(Certificates, "certificates");
+      <details className="card group mt-10 p-6" data-reveal>
+        <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
+          Beyond code — awards in arts, writing and leadership
+          <span className="text-zinc-400 transition-transform group-open:rotate-45" aria-hidden>+</span>
+        </summary>
+        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {extracurricular.map((e) => (
+            <li key={e.title}>
+              <a href={e.image} target="_blank" rel="noopener noreferrer" className="block">
+                <img
+                  src={e.image}
+                  alt={e.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-square w-full rounded-xl border border-zinc-200 object-cover dark:border-zinc-800"
+                />
+                <span className="mt-2 block text-sm text-zinc-600 dark:text-zinc-400">{e.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </Section>
+  );
+}

@@ -1,110 +1,98 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
     <!-- Google Verification -->
-    <meta
-      name="google-site-verification"
-      content="C8kKgsRj-l28DTsB_qBwUssyaJ_u3WmowxkbYZnww_0"
-    />
-    <meta
-      name="google-site-verification"
-      content="OVIALU4eYtBnXvWzGlGI7SM-EPx8bJLgsL9Hho40zqA"
-    />
+    <meta name="google-site-verification" content="C8kKgsRj-l28DTsB_qBwUssyaJ_u3WmowxkbYZnww_0" />
+    <meta name="google-site-verification" content="OVIALU4eYtBnXvWzGlGI7SM-EPx8bJLgsL9Hho40zqA" />
 
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-
-    <!-- Meta Description -->
+    <title>Muhammad Fahad (Dev Fahad Gul) | Full Stack Software Engineer</title>
     <meta
       name="description"
-      content="Dev Fahad Gul (Muhammad Fahad) — Full Stack Software Engineer specializing in MERN,MEAN,DJANGO and DEVOPS stack development. Content creator on TikTok & Instagram. View projects, blogs, and connect on LinkedIn."
+      content="Muhammad Fahad (Dev Fahad Gul) — Full Stack Software Engineer at AitchTech. Builds RAG and AI systems, SaaS platforms and real-time apps with React, Next.js, NestJS, FastAPI, Django and PostgreSQL. Tech content creator with 862K+ TikTok views."
     />
-
-    <!-- Meta Keywords -->
     <meta
       name="keywords"
-      content="Dev Fahad Gul, fahadgul.dev, Muhammad Fahad, software engineer, software developer, full stack software developer, full stack developer, MERN stack, MEAN stack, DJANGO stack, DEVOPS stack, React developer, Node.js developer, web development"
+      content="Muhammad Fahad, Dev Fahad Gul, fahadgul.dev, full stack software engineer, MERN, MEAN, Next.js, NestJS, FastAPI, Django, RAG, AI engineer, React developer, Pakistan"
     />
-
-    <!-- Canonical URL -->
     <link rel="canonical" href="https://fahadguldev.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="profile" />
-    <meta
-      property="og:title"
-      content="Dev Fahad Gul | Full Stack Software Engineer"
-    />
+    <meta property="og:site_name" content="Muhammad Fahad" />
+    <meta property="og:title" content="Muhammad Fahad | Full Stack Software Engineer" />
     <meta
       property="og:description"
-      content="Portfolio of Dev Fahad Gul (Muhammad Fahad) — Full Stack Software Engineer specialized in MERN, MEAN, DJANGO, and DEVOPS stack development. Connect on LinkedIn, TikTok, and Instagram."
+      content="Full Stack Software Engineer building RAG systems, SaaS platforms and real-time apps. Led a team of 4 to ship an agency management SaaS."
     />
-    <meta property="og:image" content="https://fahadguldev.vercel.app/logo.svg" />
-    <meta property="og:url" content="https://fahadguldev.vercel.app" />
+    <meta property="og:image" content="https://fahadguldev.vercel.app/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://fahadguldev.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Fahad | Full Stack Software Engineer" />
+    <meta name="twitter:image" content="https://fahadguldev.vercel.app/images/og.jpg" />
 
-    <!-- Title -->
-    <title>Dev Fahad Gul | Full Stack Software Engineer</title>
-
-    <!-- Person Schema for entity disambiguation -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Dev Fahad Gul",
-      "alternateName": "Muhammad Fahad",
-      "url": "https://fahadguldev.vercel.app",
-      "jobTitle": "Full Stack Software Engineer",
-      "image": "https://fahadguldev.vercel.app/logo.svg",
-      "sameAs": [
-        "https://www.linkedin.com/in/fahad785",
-        "https://www.tiktok.com/@fahadgul.dev",
-        "https://www.instagram.com/fahadgul.dev/",
-        "https://github.com/dev-fahad785/"
-      ]
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Muhammad Fahad",
+        "alternateName": "Dev Fahad Gul",
+        "url": "https://fahadguldev.vercel.app",
+        "image": "https://fahadguldev.vercel.app/images/fahad.webp",
+        "jobTitle": "Full Stack Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "AitchTech" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "The Islamia University of Bahawalpur" },
+        "sameAs": [
+          "https://www.linkedin.com/in/fahad785",
+          "https://github.com/fahadguldev",
+          "https://www.tiktok.com/@fahadgul.dev",
+          "https://www.instagram.com/fahadgul.dev/"
+        ]
+      }
     </script>
 
-    <!-- Fonts Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Link to Tailwind CSS -->
-    <link href="/dist/output.css" rel="stylesheet" />
-
-    <!-- clarity connection code -->
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "se51drcxks");
+    <!-- Set the theme before first paint (no flash) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
     </script>
+
+    <link rel="preload" as="image" href="/images/fahad.webp" type="image/webp" fetchpriority="high" />
   </head>
   <body>
-    <h1 style="display: none">
-      Dev Fahad Gul | Full Stack Software Engineer
-    </h1>
-    <h2 style="display: none">
-      MERN Stack Projects by Dev Fahad Gul — Full Stack Software Engineer
-    </h2>
-
-    <!-- Root div for React application -->
     <div id="root"></div>
-
-    <!-- React Script -->
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">
+        Muhammad Fahad — Full Stack Software Engineer. Email: devfahad785@gmail.com ·
+        <a href="https://www.linkedin.com/in/fahad785">LinkedIn</a> ·
+        <a href="https://github.com/fahadguldev">GitHub</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Microsoft Clarity, loaded after the page is interactive so it never slows first paint -->
+    <script>
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', 'se51drcxks');
+        }, 2500);
+      });
+    </script>
   </body>
 </html>

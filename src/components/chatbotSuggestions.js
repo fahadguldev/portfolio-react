@@ -12,8 +12,6 @@ const chatbotSuggestions = [
   { id: "frontend", label: "What are your frontend skills?", prompt: "What are your frontend skills?" },
   { id: "backend", label: "What are your backend skills?", prompt: "What are your backend skills?" },
   { id: "experience", label: "Tell me about your experience", prompt: "Tell me about your experience" },
-  { id: "codesfix", label: "What did you do at CodesFix?", prompt: "What did you do at CodesFix?" },
-  { id: "bytelogist", label: "What did you do at ByteLogist?", prompt: "What did you do at ByteLogist?" },
   { id: "freelance", label: "Tell me about your freelance work", prompt: "Tell me about your freelance work" },
   { id: "education", label: "What is your education background?", prompt: "What is your education background?" },
   { id: "projects", label: "What projects have you built?", prompt: "What projects have you built?" },

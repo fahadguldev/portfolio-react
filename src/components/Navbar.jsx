@@ -1,142 +1,126 @@
+import { useEffect, useState } from 'react';
+import useTheme from '../hooks/useTheme';
+import { profile } from '../data/profile';
+import { FiMoon, FiSun, FiMenu, FiX, FiDownload } from './icons';
 
-import { useState, useEffect } from "react";
-import { Link as ScrollLink } from "react-scroll";
-import { FaSun, FaMoon } from "react-icons/fa";
-import useTheme from "../hooks/useTheme";
+const links = [
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Creator', href: '#creator' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Contact', href: '#contact' },
+];
 
-const Navbar = () => {
-    const [menuOpen, setMenuOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const { theme, toggleTheme } = useTheme();
+export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('');
 
-    const toggleMenu = () => {
-        setMenuOpen(!menuOpen);
-    };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    const navLinks = [
-        { name: "Home", to: "home" },
-        { name: "About", to: "about" },
-        { name: "Skills", to: "skills" },
-        { name: "Projects", to: "projects" },
-        { name: "Certificates", to: "certificates" },
-        { name: "Contact", to: "contact" },
-    ];
-
-    return (
-        <div id="navbar-scroll" className="">
-            {/* Navbar */}
-            <div className={`fixed z-50 top-0 left-0 right-0 transition-all duration-300 ${scrolled 
-                ? "bg-white/80 dark:bg-background/80 backdrop-blur-md shadow-md py-2" 
-                : "bg-transparent py-4"}`}>
-                <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
-                    {/* Logo */}
-                    <div>
-                         <a href="/" className="text-2xl font-bold tracking-tighter text-black dark:text-white">
-                            RF<span className="text-gray-500">.</span>
-                         </a>
-                    </div>
-
-                    {/* Desktop Menu */}
-                    <div className="hidden md:flex items-center space-x-8">
-                        <ul className="flex space-x-6 text-base font-medium text-gray-700 dark:text-gray-300">
-                            {navLinks.map((link) => (
-                                <li key={link.name}>
-                                    <ScrollLink
-                                        to={link.to}
-                                        spy={true}
-                                        smooth={true}
-                                        duration={500}
-                                        offset={-70} 
-                                        activeClass="text-black dark:text-white"
-                                        className="hover:text-black dark:hover:text-white cursor-pointer transition-colors relative group"
-                                    >
-                                        {link.name}
-                                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-                                    </ScrollLink>
-                                </li>
-                            ))}
-                        </ul>
-                        
-                        {/* Theme Toggle */}
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-black dark:text-white"
-                            aria-label="Toggle Theme"
-                        >
-                            {theme === "dark" ? <FaSun className="text-xl" /> : <FaMoon className="text-xl" />}
-                        </button>
-
-                         <a 
-                            href="/images/CV_Fahad.pdf" 
-                            download 
-                            className="px-5 py-2 bg-black dark:bg-white text-white dark:text-black rounded-full text-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform hover:scale-105 shadow-lg"
-                        >
-                            Download CV
-                        </a>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center gap-4">
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-black dark:text-white"
-                        >
-                            {theme === "dark" ? <FaSun /> : <FaMoon />}
-                        </button>
-                        <button onClick={toggleMenu} className="text-2xl text-black dark:text-white focus:outline-none" aria-label="Toggle menu">
-                            {menuOpen ? "✕" : "☰"}
-                        </button>
-                    </div>
-                </div>
-
-                {/* Mobile Menu */}
-                <div
-                    className={`md:hidden absolute top-full left-0 w-full bg-white dark:bg-background shadow-lg overflow-hidden transition-all duration-300 ease-in-out ${menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}
-                >
-                    <ul className="flex flex-col p-4 space-y-4 text-center">
-                        {navLinks.map((link) => (
-                            <li key={link.name}>
-                                    <ScrollLink
-                                        to={link.to}
-                                        spy={true}
-                                        smooth={true}
-                                        duration={500}
-                                        offset={-70}
-                                        activeClass="text-black dark:text-white"
-                                        className="block text-lg font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-                                    onClick={() => setMenuOpen(false)} 
-                                >
-                                    {link.name}
-                                </ScrollLink>
-                            </li>
-                        ))}
-                         <li>
-                             <a 
-                                href="/images/CV_Fahad.pdf" 
-                                download 
-                                className="inline-block px-6 py-2 bg-black dark:bg-white text-white dark:text-black rounded-full text-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-transform"
-                            >
-                                Download CV
-                            </a>
-                         </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+  // Highlight the section currently in view.
+  useEffect(() => {
+    const sections = ['#top', ...links.map((l) => l.href)].map((h) => document.querySelector(h)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => e.isIntersecting && setActive(e.target.id === 'top' ? '' : `#${e.target.id}`)),
+      { rootMargin: '-45% 0px -50% 0px' },
     );
-};
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
-export default Navbar;
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
+
+  const ThemeIcon = theme === 'dark' ? FiSun : FiMoon;
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        scrolled || open
+          ? 'border-b border-zinc-200/80 bg-white/80 backdrop-blur-lg dark:border-zinc-800/80 dark:bg-zinc-950/80'
+          : 'border-b border-transparent'
+      }`}
+    >
+      <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
+        <a href="#top" className="text-base font-semibold tracking-tight" onClick={() => setOpen(false)}>
+          Muhammad Fahad<span className="text-emerald-500">.</span>
+        </a>
+
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                aria-current={active === l.href ? 'true' : undefined}
+                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                  active === l.href
+                    ? 'bg-zinc-100 text-zinc-950 dark:bg-zinc-800 dark:text-white'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                }`}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="rounded-full p-2 text-zinc-700 transition-colors hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <ThemeIcon className="h-[18px] w-[18px]" />
+          </button>
+          <a href={profile.cv} download className="btn-primary hidden !px-4 !py-2 sm:inline-flex">
+            <FiDownload aria-hidden /> CV
+          </a>
+          <button
+            type="button"
+            className="rounded-full p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 lg:hidden"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            {open ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-4rem)] border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 lg:hidden">
+          <ul className="container-page flex flex-col gap-1 py-6">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-xl px-3 py-3 text-lg font-medium text-zinc-800 hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-900"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li className="mt-4 px-3">
+              <a href={profile.cv} download className="btn-primary w-full">
+                <FiDownload aria-hidden /> Download CV
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
+  );
+}

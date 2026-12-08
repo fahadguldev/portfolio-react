@@ -1,48 +1,34 @@
-
-import { Suspense, lazy } from 'react';
-import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
-import Banner from './components/Banner';
-import AboutMe from './components/About';
+import Hero from './components/Hero';
+import Experience from './components/Experience';
+import Projects from './components/Projects';
+import Creator from './components/Creator';
+import Skills from './components/Skills';
+import Certificates from './components/Certificates';
+import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
-import Loader from './components/Loader';
-import { ScrollTimeline } from './components/lightswind/scroll-timeline';
-import SEO from './components/SEO';
+import ChatLauncher from './components/ChatLauncher';
+import useReveal from './hooks/useReveal';
 
-const Projects = lazy(() => import('./components/Projects'));
-const Certificates = lazy(() => import('./components/Certificates'));
-const Skills = lazy(() => import("./components/Skills"));
-const Reviews = lazy(() => import('./components/Reviews'));
-const Chatbot = lazy(() => import('./components/Chatbot'));
-
-const App = () => {
+export default function App() {
+  useReveal();
   return (
-    <HelmetProvider>
-      <SEO 
-        title="Muhammad Fahad | Portfolio" 
-        description="Portfolio of Muhammad Fahad, a Junior Software Engineer specializing in React and frontend development." 
-        name="Muhammad Fahad" 
-        type="website" 
-      />
-      <div className="font-poppins">
-        <Navbar />
-        <Banner />
-        <ScrollTimeline/>
-        <AboutMe />
-        <Suspense fallback={<div className="h-96 flex items-center justify-center"><Loader /></div>}>
-          <Reviews />
-          <Skills />
-          <Projects />
-          <Certificates />
-        </Suspense>
-        <Contact />
-        <Suspense fallback={null}>
-          <Chatbot />
-        </Suspense>
-      </div>
-    </HelmetProvider>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-zinc-900 focus:px-4 focus:py-2 focus:text-white">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <Experience />
+        <Projects />
+        <Creator />
+        <Skills />
+        <Certificates />
+        <Testimonials />
+      </main>
+      <Contact />
+      <ChatLauncher />
+    </>
   );
-};
-
-export default App;
-
+}
