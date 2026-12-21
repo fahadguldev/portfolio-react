@@ -15,7 +15,7 @@ const Contact = () => {
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-gray-200 bg-gray-50 p-6 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900/60">
           <p className="text-lg font-semibold text-gray-900 dark:text-white">
-            Open to junior software engineer, frontend, and full-stack roles.
+            Open to full-stack, backend and AI engineering roles.
           </p>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
             Based in Pakistan. Available for remote collaboration, internships, and entry-level engineering opportunities.
@@ -44,7 +44,7 @@ const Contact = () => {
 
             {/* GitHub */}
             <a
-              href="https://github.com/dev-fahad785"
+              href="https://github.com/fahadguldev"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative p-4 bg-gray-50 dark:bg-gray-800 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"

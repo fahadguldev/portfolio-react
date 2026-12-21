@@ -20,7 +20,7 @@ const App = () => {
     <HelmetProvider>
       <SEO 
         title="Muhammad Fahad | Portfolio" 
-        description="Portfolio of Muhammad Fahad, a Junior Software Engineer specializing in React and frontend development." 
+        description="Portfolio of Muhammad Fahad, a Full Stack Software Engineer working with Next.js, React, NestJS, Django, PostgreSQL, Docker and AWS." 
         name="Muhammad Fahad" 
         type="website" 
       />

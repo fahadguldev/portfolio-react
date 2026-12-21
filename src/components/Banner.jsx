@@ -22,11 +22,11 @@ const Banner = () => {
                         <div className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 mb-4 h-8">
                             <TypeAnimation
                                 sequence={[
-                                    'Junior Software Engineer',
+                                    'Full Stack Software Engineer',
                                     2000,
-                                    'MERN/MEAN/Django Developer',
+                                    'MERN / MEAN / Django Developer',
                                     2000,
-                                    'AWS Beginner',
+                                    'Building RAG & AI Systems',
                                     2000,
                                 ]}
                                 wrapper="span"
@@ -35,7 +35,7 @@ const Banner = () => {
                             />
                         </div>
                         <p className="max-w-xl text-sm md:text-base leading-relaxed text-gray-600 dark:text-gray-300">
-                            I build responsive full-stack web apps with React, Node.js, Django, and practical deployment experience.
+                            Software Engineer at AitchTech. I build full-stack products with Next.js, React, NestJS, Django and PostgreSQL, and ship them with Docker, CI/CD and AWS.
                         </p>
 
                     </div>
@@ -54,7 +54,7 @@ const Banner = () => {
 
                     {/* Icons Section */}
                     <div className="flex justify-center md:justify-start space-x-6">
-                        <a href="https://github.com/dev-fahad785" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:text-gray-800 dark:hover:text-gray-300 hover:scale-110 transition-colors duration-300">
+                        <a href="https://github.com/fahadguldev" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:text-gray-800 dark:hover:text-gray-300 hover:scale-110 transition-colors duration-300">
                             <FaGithub size={35} />
                         </a>
                         <a href="https://www.linkedin.com/in/fahad785" target="_blank" rel="noopener noreferrer" className="text-black dark:text-white hover:scale-110 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300">
