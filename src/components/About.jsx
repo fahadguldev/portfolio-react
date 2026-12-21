@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 
 const AboutMe = () => {
     const stats = [
-        { icon: "👥", title: "Education", detail: "B.Sc. Computer Science", institution: "Islamia University Bahawalpur" },
-        { icon: "🏅", title: "Junior Software Engineer", detail: "1+ Year", institution: "Aitch Tech Bahawalpur" },
-        { icon: "🚀", title: "Projects", detail: "30+", institution: "Practice Projects" },
-        { icon: "📚", title: "Learning", detail: "Angular + DSA", institution: "Beginner" }
+        { icon: "👥", title: "Education", detail: "BS Computer Science", institution: "The Islamia University of Bahawalpur" },
+        { icon: "🏅", title: "Software Engineer", detail: "July 2024 – Present", institution: "AitchTech, Bahawalpur" },
+        { icon: "🚀", title: "Team Lead", detail: "4 Engineers", institution: "DaftarHub SaaS Platform" },
+        { icon: "📚", title: "Exploring", detail: "AI Agents + RAG", institution: "AI Second Brain" }
     ];
 
     return (
@@ -56,22 +56,19 @@ const AboutMe = () => {
                     <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">My Journey</h3>
 
                     <p className="text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-                        I am a <span className="font-bold text-black dark:text-white">Trainee Software Engineer</span> focused on full-stack web development with
-                        <span className="font-bold text-black dark:text-white"> MERN, Django, and deployment</span> experience. I have built
-                        <span className="font-bold text-black dark:text-white"> 30+ practice projects</span>, including production-style apps that cover authentication, dashboards, APIs, and responsive UI.
+                        I&apos;m a <span className="font-bold text-black dark:text-white">Full Stack Software Engineer</span> at AitchTech, building practical solutions that make everyday tasks easier.
+                        I work across <span className="font-bold text-black dark:text-white">Python (Django), Node.js/NestJS, React and Next.js</span> with PostgreSQL, and I ship with
+                        <span className="font-bold text-black dark:text-white"> Docker, CI/CD and AWS</span>.
                     </p>
-
                     <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-                        Notable work includes
-                        <a target="_blank" rel="noopener noreferrer" href="https://www.taskai.studio" className="text-blue-800 dark:text-blue-400 font-medium"> Task AI Studio</a>, a productivity tool for people with short-term memory challenges,
-                        <a href="https://www.glowzlifestyle.shop" target="_blank" rel="noopener noreferrer" className="text-blue-800 dark:text-blue-400 font-medium"> Glowz Lifestyle</a>, a full ecommerce website, and
-                        <a href="https://fyp-subis-frontend.vercel.app//" target="_blank" rel="noopener noreferrer" className="text-blue-800 dark:text-blue-400 font-medium"> Smart University Transport System</a>, which uses path finding and transport scheduling.
+                        I led a team of four engineers to deliver <span className="font-bold text-black dark:text-white">DaftarHub</span>, an end-to-end agency management SaaS platform. I also built
+                        <a target="_blank" rel="noopener noreferrer" href="https://fahad-brain.vercel.app/" className="text-blue-800 dark:text-blue-400 font-medium"> AI Second Brain</a>, a Retrieval-Augmented Generation (RAG) system, and
+                        <a href="https://fyp-subis-frontend.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-blue-800 dark:text-blue-400 font-medium"> SUBIS</a>, a distributed microservices platform for real-time university bus tracking. Right now I&apos;m exploring AI agents.
                     </p>
-
                     <div className="mt-6 flex flex-wrap gap-2 text-center justify-center">
                         {[
-                            'JavaScript', 'React', 'Node JS', 'Express JS', 'MongoDB',
-                            'Django', 'Deployment', 'Python', 'EDA', 'Numpy', 'Pandas', 'Matplotlib'
+                            'Python', 'Django', 'NestJS', 'Node.js', 'React', 'Next.js', 'TypeScript',
+                            'PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'GitHub Actions', 'AWS', 'RAG'
                         ].map((skill, index) => (
                             <span
                                 key={index}

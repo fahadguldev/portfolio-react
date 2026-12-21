@@ -9,10 +9,12 @@ const Projects = () => {
 
     const btns = [
         { label: 'Featured', value: 'Featured' },
-        { label: 'Semester', value: 'semester' },
-        { label: 'Javascript', value: 'Javascript' },
-        { label: 'React JS', value: 'React' },
+        { label: 'Work', value: 'Work' },
         { label: 'Fullstack', value: 'Full Stack' },
+        { label: 'AI', value: 'AI' },
+        { label: 'Semester', value: 'semester' },
+        { label: 'React JS', value: 'React' },
+        { label: 'Javascript', value: 'Javascript' },
         { label: 'Show All', value: 'All' },
     ];
 

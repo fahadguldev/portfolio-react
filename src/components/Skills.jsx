@@ -37,7 +37,7 @@ const SkillItem = ({ skill, showExperience = false }) => {
                 )}
                 <div>
                     <span className="text-lg font-medium text-gray-800 dark:text-gray-200">{skill.name}</span>
-                    {showExperience && (
+                    {showExperience && skill.experience && (
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{skill.experience}</p>
                     )}
                 </div>
@@ -80,10 +80,10 @@ const Skills = () => {
         { id: "frontend", label: "Frontend", groups: ["frontend"] },
         { id: "backend", label: "Backend", groups: ["backend"] },
         { id: "databases", label: "Databases", groups: ["databases"] },
-        { id: "cloudDevops", label: "Cloud & DevOps", groups: ["deployment", "aws", "devops"] },
-        { id: "languages", label: "Languages", groups: ["languages"] },
-        { id: "data", label: "Data", groups: ["eda"] },
-        { id: "tools", label: "Tools & OS", groups: ["versioncontrol", "operatingsystem"] },
+        { id: "devops", label: "DevOps & CI/CD", groups: ["devops"] },
+        { id: "aws", label: "AWS", groups: ["aws"] },
+        { id: "ai", label: "AI / RAG", groups: ["ai"] },
+        { id: "languages", label: "Languages & Tools", groups: ["languages", "versioncontrol"] },
     ];
     const activeCategory = categories.find(c => c.id === activeTab) || categories[0];
     const activeSkills = activeCategory.groups.flatMap(group => skillsData[group] || []);

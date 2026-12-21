@@ -50,7 +50,7 @@ const Card = ({
                 {tag}
               </span>
             ))}
-            {tags.length > 5 && <span className="text-xs text-gray-400 dark:text-gray-500 self-center">+{tags.length - 5}</span>}
+            {tags.length > 9 && <span className="text-xs text-gray-400 dark:text-gray-500 self-center">+{tags.length - 9}</span>}
           </div>
         )}
 
